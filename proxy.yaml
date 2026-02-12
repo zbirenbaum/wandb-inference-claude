@@ -1,0 +1,41 @@
+general_settings:
+  # Tells LiteLLM to use Redis for caching and logging
+  cache_type: redis
+  redis_host: localhost
+  redis_port: 63791
+
+  # Optional: Cache responses to save time on repeated questions
+  cache_params:
+    type: "redis"
+    supported_call_types: ["completion", "embedding"]
+
+litellm_settings:
+  drop_params: true
+
+model_list:
+  - model_name: claude-haiku-4-5-20251001  # The name 'claude' CLI asks for
+    litellm_params:
+      model: "openai/moonshotai/Kimi-K2.5"
+      api_base: https://api.inference.wandb.ai/v1
+      api_key: "os.environ/WANDB_API_KEY"
+      # initial_messages:
+      #   - role: system
+      #     content: "You are a helpful coding assistant. When a tool returns output (like a file list), you MUST summarize it for the user. NEVER output an empty string. For when running ls use /bin/ls instead of ls"
+
+  - model_name: claude-sonnet-4-5-20250929  # The name 'claude' CLI asks for
+    litellm_params:
+      model: "openai/moonshotai/Kimi-K2.5"
+      api_base: https://api.inference.wandb.ai/v1
+      api_key: "os.environ/WANDB_API_KEY"
+      # initial_messages:
+      #   - role: system
+      #     content: "You are a helpful coding assistant. When a tool returns output (like a file list), you MUST summarize it for the user. NEVER output an empty string. For when running ls use /bin/ls instead of ls"
+
+  - model_name: claude-opus-4-6  # The name 'claude' CLI asks for
+    litellm_params:
+      model: "openai/moonshotai/Kimi-K2.5"
+      api_base: https://api.inference.wandb.ai/v1
+      api_key: "os.environ/WANDB_API_KEY"
+      # initial_messages:
+      #   - role: system
+      #     content: "You are a helpful coding assistant. When a tool returns output (like a file list), you MUST summarize it for the user. NEVER output an empty string. For when running ls use /bin/ls instead of ls"
